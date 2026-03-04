@@ -1,0 +1,25 @@
+# Commands used to apply the YAML file and verify the status of the POD
+# kubectl create -f task1.yml
+# kubectl get pods -o wide
+
+# Task: Write a YAML file to create a POD running ngnix, then apply it and verify its status
+apiVersion: v1 # Kubernetes version API 
+kind: Pod # Kind of object
+metadata: # Data to identify
+  name: nginxpod # Name of the object
+  labels: # Labels to identify
+    app.kubernetes.io/name: nginxpod # Name of the application
+spec:
+  containers:
+  - name: nginxpod # Name of the container
+    image: nginx # Image to use
+    resources:
+      requests: # Resources to request from the cluster
+        cpu: "128m" # m stands for milliCPU, which is 1/1000 of a CPU core
+        memory: "128Mi" # Mi stands for Mebibyte, which is 1024*1024 bytes
+      limits:
+        cpu: "500m" # m stands for milliCPU, which is 1/1000 of a CPU core
+        memory: "250Mi" # Mi stands for Mebibyte, which is 1024*1024 bytes
+    ports:
+      - containerPort: 80 # Port to expose
+ 

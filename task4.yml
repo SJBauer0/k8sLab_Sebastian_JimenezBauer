@@ -1,0 +1,24 @@
+# Task: create a ConfigMap and mount it as environment variable with ENV=prod and use it in a Pod.
+
+# ConfigMap is a Kubernetes object that allows you to store configuration data in key-value pairs.
+# ConfigMaps can be used to store configuration data that can be consumed by Pods as environment variables
+# or as files in a volume. This allows you to decouple configuration from the application code and manage it separately.
+
+# Commands used to apply the YAML file and verify the status of the POD
+# kubectl create -f task4.yml
+# kubectl get configmap -o wide
+
+# Result:
+# ------------------------------
+# NAME               DATA   AGE
+# config-map         2      38s
+# kube-root-ca.crt   1      40h
+# ------------------------------
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-map # Name of the ConfigMap
+data:
+  key: web-deploy # This is the key-value pair that will be used in the Pod
+  ENV: prod # This is the environment variable that will be used in the Pod

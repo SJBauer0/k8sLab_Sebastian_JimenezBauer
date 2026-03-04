@@ -1,0 +1,32 @@
+# Task Schedule a pod on a specific node using nodeSelector with label disktype: ssd
+
+# Scheduling a pod on a specific node can be achieved using nodeSelector, 
+# which allows you to specify a key-value pair that matches the labels of the nodes you want to schedule the pod on. 
+# In this case, we will use the label disktype: ssd to schedule the pod on nodes that have this label.
+
+# Commands used to apply the YAML file and verify the status of the POD
+# kubectl create -f task5.yml
+# kubectl get pods -o wide
+
+apiVersion: v1 # Kubernetes version API 
+kind: Pod # Kind of object
+metadata:
+  name: nginxpod 
+  labels:
+    app.kubernetes.io/name: nginxpod # Name of the application
+spec:
+  containers:
+  - name: nginxpod 
+    image: nginx 
+    resources:
+      requests: 
+        cpu: "128m" 
+        memory: "128Mi" 
+      limits:
+        cpu: "500m" 
+        memory: "250Mi" 
+    ports:
+      - containerPort: 80 
+  nodeSelector: # Node selector to schedule the pod on specific nodes
+    disktype: ssd # Key-value pair to match the labels of the nodes to
+

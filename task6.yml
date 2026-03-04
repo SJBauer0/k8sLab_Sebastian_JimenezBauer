@@ -1,0 +1,47 @@
+# Task Taint a node and schedule a Pod that tolerates it, then verify the status of the Pod.
+
+# Tainting a node allows you to mark a node as unsuitable for scheduling pods that do not tolerate the taint.
+# This can be useful for reserving nodes for specific workloads or for preventing certain pods from being
+# scheduled on certain nodes. To taint a node, you can use the kubectl taint command, which allows you to 
+# specify a key-value pair and an effect for the taint.
+
+# Commands used to solve the task:
+# vi task6.yml (Paste this file)
+# kubectl taint nodes <node-name>(node1) key1=value1:NoSchedule
+# kubectl create -f task6.yml
+# kubectl get pods -o wide
+
+# Commands to remove the taint from the node:
+# kubectl taint nodes <node-name>(node1) key1=value1:NoSchedule-
+
+# Result:
+# ------------------------------------------------------------------------------------------------------------------------------
+# kubectl get pods -o wide
+# NAME         READY   STATUS    RESTARTS   AGE   IP              NODE     NOMINATED NODE   READINESS GATES
+# taintedpod   1/1     Running   0          53s   192.168.1.167   node01   <none>           <none>
+# ------------------------------------------------------------------------------------------------------------------------------
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: taintedpod
+  labels:
+    app.kubernetes.io/name: taintedpod
+spec:
+  containers:
+  - name: taintedpod
+    image: nginx:1.19
+    resources:
+      requests:
+        memory: "64Mi"
+        cpu: "250m"
+      limits:
+        memory: "128Mi"
+        cpu: "500m"
+    ports:
+      - containerPort: 80
+  tolerations:
+  - key: "key1" # Key of the taint to tolerate
+    operator: "Equal" # Operator to use for matching the taint
+    value: "value1" # Value of the taint to tolerate
+    effect: "NoSchedule" # Effect of the taint to tolerate

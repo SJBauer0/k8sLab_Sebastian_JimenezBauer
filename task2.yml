@@ -1,0 +1,40 @@
+# Task: create a Deployment with 3 replicas running web, then apply it and verify its status
+
+# Commands used to apply the YAML file and verify the status of the POD
+# kubectl create -f task2.yml
+# kubectl get pods -o wide
+
+# Result:
+# ------------------------------------------------------------------------------------------------------------------------------
+# NAME                          READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+# web-deploy-5fdb7fd89f-6xnxt   1/1     Running   0          38s   10.1.0.41   docker-desktop   <none>           <none>
+# web-deploy-5fdb7fd89f-q4kcd   1/1     Running   0          38s   10.1.0.43   docker-desktop   <none>           <none>
+# web-deploy-5fdb7fd89f-xgrq8   1/1     Running   0          38s   10.1.0.42   docker-desktop   <none>           <none>
+# ------------------------------------------------------------------------------------------------------------------------------
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy
+spec:
+  replicas: 3 # Number of replicas to create
+  selector:
+    matchLabels:
+      app: web-deploy
+  template: # Template for the PODs to create
+    metadata:
+      labels:
+        app: web-deploy
+    spec:
+      containers:
+      - name: web-deploy
+        image: nginx:1.19 # Image to use with specific version
+        resources:
+          requests: # Resources to request from the cluster
+            memory: "64Mi" 
+            cpu: "250m"
+          limits: # Resources to limit the container to use
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 80

@@ -1,0 +1,31 @@
+# Task: create a network policy to restrict traffic to a pod, allow only traffic from pods with label role=frontend
+
+# Network policies are used to control the traffic flow between pods in a Kubernetes cluster.
+
+# Commands used to apply the YAML file and verify the status of the POD
+# kubectl create -f task7.yml
+# kubectl get networkpolicy -o wide
+
+# Result:
+# --------------------------------------
+# NAME             POD-SELECTOR     AGE
+# allow-frontend   app=web-deploy   4s
+# --------------------------------------
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy # Kind of object
+metadata:
+  name: allow-frontend
+spec:
+  podSelector: # Selector to identify the PODs to apply the policy, it should match the labels of the PODs created by the Deployment
+    matchLabels:
+      app: web-deploy
+  policyTypes: # Types of policies to apply, Ingress is used to control the incoming traffic to the PODs
+  - Ingress
+  # - Egress | Egress is used to control the outgoing traffic from the PODs
+  ingress: # Ingress rules to allow traffic from specific sources
+  - from:
+    - podSelector: # Selector to identify the PODs to allow traffic from, it should match the labels of the PODs created by the Deployment
+        matchLabels:
+          role: frontend
+

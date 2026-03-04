@@ -1,0 +1,30 @@
+# Task: Create service to expose a Deployment internally, expose web-deploy using ClusterIP service on port 80
+
+# ClusterIP is the default type of service, which exposes the service on a cluster-internal IP. 
+# This means that the service is only accessible from within the cluster. 
+# ClusterIP is used for internal communication between services within the cluster.
+
+# Commands used to apply the YAML file and verify the status of the POD
+# kubectl create -f task2.yml
+# kubectl get pods -o wide
+# kubectl create -f task3.yml
+# kubectl get service -o wide
+
+# Result: 
+# --------------------------------------------------------------------------------------
+# NAME          TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+# kubernetes    ClusterIP   10.96.0.1      <none>        443/TCP   40h   <none>
+# web-service   ClusterIP   10.103.97.36   <none>        80/TCP    31s   app=web-deploy
+# --------------------------------------------------------------------------------------
+
+apiVersion: v1
+kind: Service # Kind of object
+metadata:
+  name: web-service
+spec:
+  selector:
+    app: web-deploy # Selector to identify the PODs to expose, it should match the labels of the PODs created by the Deployment
+  ports:
+  - port: 80 # Port to expose on the service
+    targetPort: 80 # Port to expose on the service and the port to target on the PODs
+  type: ClusterIP # Type of service to create, ClusterIP is the default type which exposes the service on a cluster-internal IP
